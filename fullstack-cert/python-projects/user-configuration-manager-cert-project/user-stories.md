@@ -4,13 +4,20 @@ In this lab, you will build a User Configuration Manager that allows users to ma
 
 **User Stories:**
 
+1. Setting values should follow these rules, ignoring case:
+
+   - For `theme`, only `light` and `dark` are valid.
+   - For `notifications`, only `enabled` and `disabled` are valid.
+   - For `refresh_interval`, the value must be a nonempty string containing only decimal digits. For example, `30` and `0` are valid strings; `30s`, `-5`, `1.5`, and an empty string are invalid.
+   - For any other setting, any nonempty string is valid.
+
 1. You should define a function named `add_setting` with two parameters representing a dictionary of settings and a tuple containing a key-value pair.
 
 1. The `add_setting` function should:
     
    - Convert the key and value to lowercase.
    - If the key exists, return `Setting '[key]' already exists! Cannot add a new setting with this name.`
-   - If the key doesn't exist, call `is_valid_setting` with the lowercase key and value. If it returns `False`, return `Invalid value for setting '[key]'.` without changing the dictionary.
+   - If the key doesn't exist and the value is invalid, return `Invalid value for setting '[key]'.` without changing the dictionary.
    - If the key doesn't exist and the value is valid, add the key-value pair to the given dictionary of settings and return `Setting '[key]' added with value '[value]' successfully!`
    - The messages returned should have the key and value in lowercase.
 
@@ -19,7 +26,7 @@ In this lab, you will build a User Configuration Manager that allows users to ma
 1. The `update_setting` function should:
        
    - Convert the key and value to lowercase.
-   - If the key exists, call `is_valid_setting` with the lowercase key and value. If it returns `False`, return `Invalid value for setting '[key]'.` without changing the dictionary.
+   - If the key exists and the value is invalid, return `Invalid value for setting '[key]'.` without changing the dictionary.
    - If the key exists and the value is valid, update its value in the given dictionary of settings and return `Setting '[key]' updated to '[value]' successfully!`
    - If the key doesn't exist, return `Setting '[key]' does not exist! Cannot update a non-existing setting.`
    - The messages returned should have the key and value in lowercase.
@@ -51,25 +58,16 @@ In this lab, you will build a User Configuration Manager that allows users to ma
 
 1. For testing the code, you should create a dictionary named `test_settings` to store some user configuration preferences.
 
-1. You should import the `re` module and define a function named `is_valid_setting` with two parameters: `key` and `value`. Both arguments will be lowercase strings.
-
-1. The `is_valid_setting` function should return a boolean using these rules:
-
-   - For `theme`, only `light` and `dark` are valid.
-   - For `notifications`, only `enabled` and `disabled` are valid.
-   - For `refresh_interval`, use `re.fullmatch` with the raw-string pattern `r'\d+'` to accept one or more decimal digits. For example, `30` and `0` are valid strings; `30s`, `-5`, `1.5`, and an empty string are invalid. Return `True` when the match is not `None`, and `False` otherwise.
-   - For any other setting, accept any nonempty string.
-
-1. The key and value passed to `add_setting` and `update_setting` will be strings, and existing dictionary keys will be lowercase. Check whether the key exists before validating its value: adding an existing key or updating a missing key should return the existing key-related error, even if the supplied value is invalid.
+1. The key and value passed to `add_setting` and `update_setting` will be strings, and existing dictionary keys will be lowercase. Adding an existing key or updating a missing key should return the existing key-related error, even if the supplied value is invalid.
 
 1. You should define a function named `validate_settings` with two parameters: `settings` and `required_keys`. `required_keys` will be a set of lowercase strings representing settings that must be present.
 
 1. The `validate_settings` function should:
 
    - Return `False` if `settings` is not a dictionary.
-   - Use `isinstance` and `all` to check that every key and value is a nonempty string. Return `False` if any entry fails this check.
-   - Call `is_valid_setting` for each entry using the lowercase key and value. Return `False` if any setting fails its value rule. Check the key and value types before calling string methods or the helper.
-   - Treat setting names as case-insensitive. Use `set()` to create a set of the lowercase keys and a set operation or comparison to check that every required key is present.
+   - Return `False` if any key or value is not a nonempty string.
+   - Return `False` if any setting fails the value rules above. Setting names and values should be treated as case-insensitive.
+   - Return `False` if any required key is missing, ignoring case when matching setting names.
    - Return `True` if all entries are valid and every required key is present; otherwise, return `False`. Additional keys are allowed.
    - Return `True` for an empty dictionary when `required_keys` is empty, and `False` for an empty dictionary when any key is required.
    - Leave the dictionary and required-key set unchanged.
@@ -79,11 +77,11 @@ In this lab, you will build a User Configuration Manager that allows users to ma
 1. The `get_setting` function should:
 
    - Convert the requested key to lowercase.
-   - Use the dictionary's `get` method to return the stored value if the key exists, or the fallback value if it does not.
+   - Return the stored value if the key exists, or the fallback value if it does not.
    - Return the stored value unchanged, including an empty string, rather than replacing it with the fallback.
    - Leave the dictionary unchanged.
 
-The add and update functions should call the shared `is_valid_setting` helper, not `validate_settings`. Required keys are checked only when `validate_settings` is called; deleting a required key remains allowed.
+Required keys are checked only when `validate_settings` is called; deleting a required key remains allowed.
 
 ## Usage Example
 
