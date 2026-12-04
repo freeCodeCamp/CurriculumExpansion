@@ -23,9 +23,9 @@ class Category:
         lines = ''
         total = f'Total: {self.get_balance():.2f}'
 
-        for n in range(len(self)):
-            description = self[n]['description'][:description_width]
-            amount = f"{self[n]['amount']:.2f}"[:7]
+        for entry in self:
+            description = entry['description'][:description_width]
+            amount = f"{entry['amount']:.2f}"[:7]
             lines += f'{description:<{description_width}}{amount:>7}\n'
 
         return f'{first_line}{lines}{total:<{width}}'

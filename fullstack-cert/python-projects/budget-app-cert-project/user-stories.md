@@ -9,7 +9,7 @@
    - A `transfer` method that accepts an amount and another `Category` instance, withdraws the amount with description `Transfer to [Destination]`, deposits it into the other category with description `Transfer from [Source]`, where `[Destination]` and `[Source]` should be replaced by the name of destination and source categories. The method should return `True` when the transfer is successful, and `False` otherwise.
    - A `check_funds` method that accepts an amount and returns `False` if it exceeds the balance or `True` otherwise. This method must be used by both the `withdraw` and `transfer` methods.
 
-1. The `Category` class should implement `__len__` so that `len(category)` returns the number of entries in its ledger. An empty category should return `0`.
+1. The `Category` class should implement `__len__` so that `len(category)` returns the number of entries in its ledger. Calling `len()` with an empty category should return `0`.
 1. The `Category` class should have a `__getitem__` method that returns ledger entries by index or slice:
    - `category[0]` should return the first transaction, and `category[-1]` should return the most recent transaction.
    - `category[1:3]` should return a list containing the transactions at indices `1` and `2`, when present.
