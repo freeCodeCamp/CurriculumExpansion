@@ -19,7 +19,7 @@
    - Iterating over an empty category should yield no transactions.
    - Each call to `iter(category)` should return a new iterator, so the category can be traversed more than once and independent iterations do not share a position.
 
-1. When a `Category` object is printed, it should:  
+1. When a `Category` object is printed, it should:
    - Use f-strings with dynamic field widths to make every statement line exactly `self.statement_width` characters long.
    - Display a title with the category name centered between `*` characters. Truncate the name to the statement width if it is longer.
    - Reserve the last seven characters of each transaction line for its amount, formatted to two decimal places, limited to seven characters, and right-aligned. Left-align the description in the remaining `self.statement_width - 7` characters, truncating it to fit.

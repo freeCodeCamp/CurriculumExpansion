@@ -4,7 +4,6 @@ class Category:
     def __init__(self, name):
         self.name = name
         self.ledger = []
-        self.balance = 0
 
     def __len__(self):
         return len(self.ledger)
@@ -35,7 +34,6 @@ class Category:
             'amount': float(amount),
             'description': description
         })
-        self.balance += float(amount)
 
     def withdraw(self, amount, description=''):
         if self.check_funds(amount):
@@ -43,13 +41,12 @@ class Category:
                 'amount': -float(amount),
                 'description': description
             })
-            self.balance -= float(amount)
             return True
         else:
             return False
 
     def get_balance(self):
-        return self.balance
+        return sum(entry['amount'] for entry in self)
 
     def transfer(self, amount, category):
         if self.check_funds(amount):
@@ -58,7 +55,6 @@ class Category:
                 'amount': -float(amount),
                 'description': f'Transfer to {category.name}'
             })
-            self.balance -= float(amount)
 
             # deposit
             category.deposit(amount, f'Transfer from {self.name}')
@@ -67,7 +63,7 @@ class Category:
             return False
 
     def check_funds(self, amount):
-        if float(amount) > self.balance:
+        if float(amount) > self.get_balance():
             return False
         else:
             return True
